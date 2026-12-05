@@ -177,6 +177,26 @@ For arrays with duplicates, when `nums[mid] == nums[right]`, decrement `right` b
 - A negative result encodes the insertion point as `-(insertionPoint + 1)`.
 - It is not a replacement for rotated-array search.
 
+## Array and two-pointer reference
+
+The `Reference/ArrayAlgorithms.java` utility includes reusable implementations for:
+
+- In-place array reversal and right rotation.
+- Moving zeroes while preserving the order of non-zero values.
+- Exclusive prefix sums using `long` to reduce overflow risk.
+- Kadane's algorithm for the maximum non-empty subarray sum.
+- Two Sum on a sorted array using two pointers.
+- Sorted squares using two pointers, with `long` results for large values.
+
+Compile and run the dependency-free tests:
+
+```bash
+javac Reference/ArrayAlgorithms.java Reference/ArrayAlgorithmsTest.java
+java -cp Reference ArrayAlgorithmsTest
+```
+
+The two-pointer methods that require sorted input document that precondition in their method descriptions.
+
 ## Reusable Java implementation
 
 The `Reference` folder contains a reusable implementation of the binary-search patterns covered above, along with a lightweight test class. It includes exact search, lower/upper bounds, first-and-last occurrence, rotated-array search, and minimum-value search.
