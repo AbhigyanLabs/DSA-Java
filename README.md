@@ -177,6 +177,19 @@ For arrays with duplicates, when `nums[mid] == nums[right]`, decrement `right` b
 - A negative result encodes the insertion point as `-(insertionPoint + 1)`.
 - It is not a replacement for rotated-array search.
 
+## Reusable Java implementation
+
+The `Reference` folder contains a reusable implementation of the binary-search patterns covered above, along with a lightweight test class. It includes exact search, lower/upper bounds, first-and-last occurrence, rotated-array search, and minimum-value search.
+
+Compile and run the examples from the repository root:
+
+```bash
+javac Reference/BinarySearchAlgorithms.java Reference/BinarySearchAlgorithmsTest.java
+java -cp Reference BinarySearchAlgorithmsTest
+```
+
+The test class uses only the JDK, so no external testing library is required.
+
 ## Choosing the loop condition
 
 | Problem type | Typical condition | Why |
