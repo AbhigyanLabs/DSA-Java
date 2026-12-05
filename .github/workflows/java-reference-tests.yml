@@ -1,0 +1,42 @@
+name: Java reference tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reference-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compile reference implementations and tests
+        run: javac -Xlint:all Reference/*Algorithms.java Reference/*AlgorithmsTest.java
+
+      - name: Run reference test harnesses
+        shell: bash
+        run: |
+          shopt -s nullglob
+          tests=(Reference/*AlgorithmsTest.java)
+          if ((${#tests[@]} == 0)); then
+            echo "No reference test classes were found."
+            exit 1
+          fi
+          for file in "${tests[@]}"; do
+            class="${file##*/}"
+            class="${class%.java}"
+            echo "Running ${class}"
+            java -cp Reference "${class}"
+          done
