@@ -233,3 +233,38 @@ This is a learning repository, so clear explanations, corrected examples, and we
 ---
 
 Built and maintained by [AbhigyanLabs](https://github.com/AbhigyanLabs).
+
+## Extended algorithm reference
+
+The `Reference/` directory contains small, reusable Java implementations with dependency-free test harnesses. Each topic is kept in its own class so examples can be studied and reused independently.
+
+| Reference class | Main patterns |
+|---|---|
+| [SortingAlgorithms](./Reference/SortingAlgorithms.java) | Insertion sort, merge sort, three-way quick sort |
+| [StringAlgorithms](./Reference/StringAlgorithms.java) | Palindromes, anagrams, common prefix, word reversal, unique characters |
+| [HashMapAlgorithms](./Reference/HashMapAlgorithms.java) | Two Sum, prefix-sum counting, frequencies, grouped anagrams |
+| [StackAlgorithms](./Reference/StackAlgorithms.java) | Balanced brackets, next greater element, postfix evaluation, MinStack |
+| [QueueAlgorithms](./Reference/QueueAlgorithms.java) | Circular queue, sliding-window maximum |
+| [LinkedListAlgorithms](./Reference/LinkedListAlgorithms.java) | Reversal, cycle detection, middle node, nth-from-end removal, sorted merge |
+| [RecursionAlgorithms](./Reference/RecursionAlgorithms.java) | Factorial, exponentiation, recursive binary search, digit sum, memoized Fibonacci |
+| [BacktrackingAlgorithms](./Reference/BacktrackingAlgorithms.java) | Unique subsets, unique permutations, combination sum |
+| [DynamicProgrammingAlgorithms](./Reference/DynamicProgrammingAlgorithms.java) | Climbing stairs, coin change, LIS, LCS, House Robber, unique paths |
+| [TreeAlgorithms](./Reference/TreeAlgorithms.java) | Tree depth, inorder and level-order traversal, BST validation, inversion |
+| [HeapAlgorithms](./Reference/HeapAlgorithms.java) | Kth largest, k-way merge, minimum rope connection cost |
+| [GraphAlgorithms](./Reference/GraphAlgorithms.java) | BFS, DFS, shortest unweighted paths, Dijkstra, topological sort |
+| [GreedyAlgorithms](./Reference/GreedyAlgorithms.java) | Jump Game, interval scheduling, interval merging, activity selection |
+
+### Compile and run all reference tests
+
+Use JDK 21 or later from the repository root:
+
+```bash
+javac -Xlint:all Reference/*Algorithms.java Reference/*AlgorithmsTest.java
+for file in Reference/*AlgorithmsTest.java; do
+  class=${file##*/}
+  class=${class%.java}
+  java -cp Reference "$class"
+done
+```
+
+The test classes use plain Java assertions that throw on failure, so no test framework or third-party dependency is required. The reference methods document important input preconditions, mutation behavior, and edge-case handling where those details affect correctness.
