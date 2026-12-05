@@ -1,194 +1,133 @@
-# DSA Repository 🚀
+# Java DSA Practice
 
-This repository contains my Data Structures and Algorithms (DSA) journey, including implementations of various algorithms and problem-solving techniques in Java. It serves as a personal learning resource and a 
-reference for coding interviews and competitive programming.
+A collection of Java programs and problem-solving notes built while learning Data Structures and Algorithms. The repository is organised by topic and lesson groups, making it easier to revisit concepts and practise for coding interviews.
 
-📌 What's Inside?
+## Repository guide
 
-✅ Common Data Structures (Arrays, Linked Lists, Stacks, Queues, Trees, Graphs)
+| Folder | Topics |
+|---|---|
+| [1-17 (Basics)](./1-17%20(Basics)) | Java fundamentals, operators, type conversion, conditions, and basic programs |
+| [18-28 (Array+Complexcity)](./18-28%20(Array%2BComplexcity)) | Arrays, matrices, prefix sums, frequency counting, and array problems |
+| [27-40 (Recursion)](./27-40%20(Recursion)) | Recursion fundamentals and practice |
+| [31-40 (Recursion)](./31-40%20(Recursion)) | Additional recursion exercises and interview questions |
+| [41-52 (Searching+Sorting)](./41-52%20(Searching%2BSorting)) | Searching, sorting, and their applications |
+| [53 (Strings)](./53%20(Strings)) | String manipulation and related problems |
+| [54 (OOPS)](./54%20(OOPS)) | Object-oriented programming in Java |
+| [55-57 (Linked List)](./55-57%20(Linked%20List)) | Linked-list implementations and operations |
+| [58-60 (Stacks)](./58-60%20(Stacks)) | Stack concepts and expression-based exercises |
+| [61-62 (Queues)](./61-62%20(Queues)) | Queue implementations and operations |
+| [63 (Collection Frameworks)](./63%20(Collection%20Frameworks)) | Java Collections: List, Set, Queue, and Map examples |
+| [64-66 (Hashmap & Hashset)](./64-66%20(Hashmap%20%26%20Hashset)) | Hash-based data structures and practice |
+| [67-68 (Backtracking)](./67-68%20(Backtracking)) | Backtracking concepts and examples |
+| [Accenture](./Accenture) | Company-specific coding practice |
+| [Randoms](./Randoms) | Miscellaneous Java experiments and exercises |
 
-✅ Sorting & Searching Algorithms
+> The numbered folder names follow the original lesson sequence. Some lesson ranges overlap because the material was added over time; the folders are kept as they are to preserve the existing learning history.
 
-✅ Dynamic Programming & Recursion
+## Run a Java program
 
-✅ Greedy Algorithms
+You can compile and run an individual example from the repository root. For example, to run the Hello World program:
 
-✅ Backtracking & Bit Manipulation
-
-✅ Graph Algorithms (BFS, DFS, Dijkstra, etc.)
-
-✅ Important Coding Interview Questions
-
-# 🧭 Binary Search Toolkit (LeetCode Cheatsheet)
-
-A complete reference for all **binary search patterns** — from simple target search to rotated arrays and tricky duplicates.  
-Use this as your **one-stop guide** while solving LeetCode problems. 🚀
-
----
-
-## 📌 1. Basic Binary Search
-```java
-int left = 0, right = n - 1;
-while (left <= right) {
-    int mid = left + (right - left) / 2;
-    if (nums[mid] == target) return mid;
-    else if (nums[mid] < target) left = mid + 1;
-    else right = mid - 1;
-}
-return -1;
-````
-
-* ✅ Use `<=` to make sure all elements are checked
-* ⏱️ Time Complexity: **O(log n)**
-
----
-
-## 📌 2. `Arrays.binarySearch()` (Java)
-
-* Only works on **sorted arrays**
-* Returns:
-
-  * `index >= 0` if found
-  * `-(insertionPoint + 1)` if not found
-* ❌ Don’t use on rotated arrays
-
----
-
-## 📌 3. Rotated Sorted Array (No Duplicates)
-
-* Identify sorted half:
-
-```java
-if (nums[left] <= nums[mid]) { 
-   // left half sorted
-} else {
-   // right half sorted
-}
+```bash
+javac "1-17 (Basics)/helloworld.java"
+java -cp "1-17 (Basics)" helloworld
 ```
 
-* Narrow search range based on where `target` lies
+Replace the file path and class name with the example you want to run. Most programs are standalone examples, so compile one source file at a time.
 
----
+**Requirements:** A Java Development Kit (JDK) installed and available on your terminal's `PATH`.
 
-## 📌 4. Rotated Sorted Array (With Duplicates) → LeetCode 81
+## Binary Search Toolkit
 
-* Handle duplicates:
+A quick reference to common binary-search patterns. The examples below assume an array sorted in ascending order unless stated otherwise.
 
-```java
-if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
-    left++; right--;
-}
-```
+### 1. Exact target search
 
-* Continue normal rotated binary search
-
----
-
-## 📌 5. Find Minimum in Rotated Array → LeetCode 153/154
+Use an inclusive search range when looking for an exact index.
 
 ```java
-while (left < right) {
-    int mid = left + (right - left) / 2;
-    if (nums[mid] > nums[right]) {
-        left = mid + 1;
-    } else {
-        right = mid;
-    }
-}
-return nums[left];
-```
+static int binarySearch(int[] nums, int target) {
+    int left = 0;
+    int right = nums.length - 1;
 
-* ✅ Use `<` (boundary search)
-* Handles duplicates with slight modifications
-
----
-
-## 📌 6. When to Use `<` vs `<=`
-
-* **Target search** → `while (left <= right)`
-* **Boundary search (min/first/last)** → `while (left < right)`
-
----
-
-## 📌 7. Common Pitfalls 🚨
-
-* ❌ Using `Arrays.binarySearch` on rotated/unsorted arrays
-* ❌ Forgetting `+1 / -1` updates → infinite loop
-* ❌ Accessing `nums[mid ± 1]` without bounds check
-* ❌ Not handling duplicates → stuck loop
-
----
-
-## 📌 8. Boundary Problems
-
-### First Occurrence
-
-```java
-while (left < right) {
-    int mid = (left + right) / 2;
-    if (nums[mid] >= target) right = mid;
-    else left = mid + 1;
-}
-```
-
-### Last Occurrence
-
-```java
-while (left < right) {
-    int mid = (left + right + 1) / 2; // bias right
-    if (nums[mid] <= target) left = mid;
-    else right = mid - 1;
-}
-```
-
----
-
-## 📌 9. Complexity Recap
-
-* Normal Binary Search → **O(log n)**
-* Rotated Array (no duplicates) → **O(log n)**
-* Rotated Array (with duplicates) → **O(n)** worst-case
-
----
-
-## 📝 Quick Flow (Decision Map)
-
-## 1️⃣ Sorted Array → Basic Binary Search
-```java
-int binarySearch(int[] nums, int target) {
-    int left = 0, right = nums.length - 1;
-    while (left <= right) { // <= for exact target search
-        int mid = left + (right - left) / 2;
-        if (nums[mid] == target) return mid;
-        else if (nums[mid] < target) left = mid + 1;
-        else right = mid - 1;
-    }
-    return -1; // not found
-}
-````
-
----
-
-## 2️⃣ Rotated Array (No Duplicates) → LeetCode 33
-
-```java
-boolean searchRotated(int[] nums, int target) {
-    int left = 0, right = nums.length - 1;
     while (left <= right) {
         int mid = left + (right - left) / 2;
 
-        if (nums[mid] == target) return true;
+        if (nums[mid] == target) return mid;
+        if (nums[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
 
-        // Left side is sorted
+    return -1;
+}
+```
+
+- Time: `O(log n)`
+- Space: `O(1)`
+
+### 2. Lower bound and upper bound
+
+These boundary searches use a half-open range `[left, right)`, so they also work with an empty array.
+
+**Lower bound:** first index whose value is greater than or equal to the target.
+
+```java
+static int lowerBound(int[] nums, int target) {
+    int left = 0;
+    int right = nums.length;
+
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] < target) left = mid + 1;
+        else right = mid;
+    }
+
+    return left;
+}
+```
+
+**Upper bound:** first index whose value is strictly greater than the target.
+
+```java
+static int upperBound(int[] nums, int target) {
+    int left = 0;
+    int right = nums.length;
+
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] <= target) left = mid + 1;
+        else right = mid;
+    }
+
+    return left;
+}
+```
+
+Both run in `O(log n)` time and `O(1)` extra space.
+
+### 3. Search in a rotated sorted array (no duplicates)
+
+At every step, one half is sorted. Identify that half and check whether the target lies inside it.
+
+```java
+static int searchRotated(int[] nums, int target) {
+    int left = 0;
+    int right = nums.length - 1;
+
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] == target) return mid;
+
         if (nums[left] <= nums[mid]) {
             if (nums[left] <= target && target < nums[mid]) {
                 right = mid - 1;
             } else {
                 left = mid + 1;
             }
-        } 
-        // Right side is sorted
-        else {
+        } else {
             if (nums[mid] < target && target <= nums[right]) {
                 left = mid + 1;
             } else {
@@ -196,127 +135,68 @@ boolean searchRotated(int[] nums, int target) {
             }
         }
     }
-    return false;
+
+    return -1;
 }
 ```
 
----
+- Time: `O(log n)` when all values are distinct.
+- Space: `O(1)`.
 
-## 3️⃣ Rotated Array (With Duplicates) → LeetCode 81
+### 4. Find the minimum in a rotated sorted array
 
-```java
-boolean searchRotatedWithDup(int[] nums, int target) {
-    int left = 0, right = nums.length - 1;
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-
-        if (nums[mid] == target) return true;
-
-        // Shrink edges if duplicates block decision
-        if (nums[left] == nums[mid] && nums[mid] == nums[right]) {
-            left++; right--;
-            continue;
-        }
-
-        // Left side sorted
-        if (nums[left] <= nums[mid]) {
-            if (nums[left] <= target && target < nums[mid]) right = mid - 1;
-            else left = mid + 1;
-        } 
-        // Right side sorted
-        else {
-            if (nums[mid] < target && target <= nums[right]) left = mid + 1;
-            else right = mid - 1;
-        }
-    }
-    return false;
-}
-```
-
----
-
-## 4️⃣ Find Minimum in Rotated Array (Boundary Search) → LeetCode 153
+When duplicates are not present, compare the middle element with the rightmost element to decide which side contains the minimum.
 
 ```java
-int findMin(int[] nums) {
-    int left = 0, right = nums.length - 1;
-    while (left < right) { // < for boundary search
-        int mid = left + (right - left) / 2;
-        if (nums[mid] > nums[right]) {
-            left = mid + 1; // min is in right half
-        } else {
-            right = mid; // mid could be min
-        }
+static int findMin(int[] nums) {
+    if (nums.length == 0) {
+        throw new IllegalArgumentException("Array must not be empty");
     }
+
+    int left = 0;
+    int right = nums.length - 1;
+
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (nums[mid] > nums[right]) left = mid + 1;
+        else right = mid;
+    }
+
     return nums[left];
 }
 ```
 
----
+For arrays with duplicates, when `nums[mid] == nums[right]`, decrement `right` by one. This handles duplicates but can take `O(n)` time in the worst case.
 
-## 5️⃣ Find Minimum in Rotated Array With Duplicates → LeetCode 154
+### 5. Java's `Arrays.binarySearch()`
 
-```java
-int findMinWithDup(int[] nums) {
-    int left = 0, right = nums.length - 1;
-    while (left < right) {
-        int mid = left + (right - left) / 2;
-        if (nums[mid] > nums[right]) {
-            left = mid + 1;
-        } else if (nums[mid] < nums[right]) {
-            right = mid;
-        } else {
-            right--; // shrink duplicates
-        }
-    }
-    return nums[left];
-}
-```
+- Import it with `import java.util.Arrays;`.
+- The array must be sorted before calling it.
+- A non-negative result is the index of a matching element.
+- A negative result encodes the insertion point as `-(insertionPoint + 1)`.
+- It is not a replacement for rotated-array search.
 
----
+## Choosing the loop condition
 
-## 6️⃣ First and Last Occurrence
+| Problem type | Typical condition | Why |
+|---|---|---|
+| Exact target search | `left <= right` | The current element may still be the answer |
+| Boundary search | `left < right` | The range shrinks until one boundary remains |
+| Half-open range `[left, right)` | `left < right` | `right` is excluded from the search |
 
-### First Occurrence (Lower Bound)
+## Common mistakes to avoid
 
-```java
-int firstOccurrence(int[] nums, int target) {
-    int left = 0, right = nums.length - 1;
-    while (left < right) {
-        int mid = left + (right - left) / 2;
-        if (nums[mid] >= target) right = mid;
-        else left = mid + 1;
-    }
-    return (nums[left] == target) ? left : -1;
-}
-```
+- Use `left + (right - left) / 2` to calculate the middle index safely.
+- Update the search range with `mid + 1` or `mid - 1` when the middle element is excluded.
+- Check array bounds before accessing `nums[mid - 1]` or `nums[mid + 1]`.
+- Confirm whether the problem allows duplicates before choosing a rotated-array strategy.
+- Handle empty arrays when writing reusable search methods.
 
-### Last Occurrence (Upper Bound)
+## Contributing and feedback
 
-```java
-int lastOccurrence(int[] nums, int target) {
-    int left = 0, right = nums.length - 1;
-    while (left < right) {
-        int mid = left + (right - left + 1) / 2; // bias right
-        if (nums[mid] <= target) left = mid;
-        else right = mid - 1;
-    }
-    return (nums[left] == target) ? left : -1;
-}
-```
+This is a learning repository, so clear explanations, corrected examples, and well-tested Java solutions are welcome. When adding a solution, include a descriptive filename and keep each example focused on one concept.
 
 ---
 
-# ⚡ Key Rules
-
-* **Exact target search** → use `<=`
-* **Boundary/min/max search** → use `<`
-* **Rotated array** → always check which half is sorted
-* **Duplicates** → shrink edges safely (`left++`, `right--`)
-
-💡 Usage
-Feel free to explore, contribute, and improve the solutions! Clone the repository and run the code in your preferred environment.
-
-🔗 Connect with Me on-
-
-LinkedIn | GitHub | LeetCode | CodeChef
+Built and maintained by [AbhigyanLabs](https://github.com/AbhigyanLabs).
